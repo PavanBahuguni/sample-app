@@ -74,8 +74,19 @@ button:disabled {
 }
 
 .item-card p {
-  margin: 0;
+  margin: 0 0 10px 0;
   color: #666;
+}
+
+.item-card .tag {
+  display: inline-block;
+  background: #007bff;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 8px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -108,5 +119,9 @@ button:disabled {
 
   .item-card p {
     color: #ccc;
+  }
+
+  .item-card .tag {
+    background: #0056b3;
   }
 }

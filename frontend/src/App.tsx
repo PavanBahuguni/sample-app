@@ -6,12 +6,14 @@ interface Item {
   id: number
   name: string
   description: string
+  tag: string | null
 }
 
 function App() {
   const [items, setItems] = useState<Item[]>([])
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
+  const [tag, setTag] = useState('')
   const [loading, setLoading] = useState(false)
 
   // Fetch items from backend
@@ -27,16 +29,18 @@ function App() {
   // Add new item
   const addItem = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!name.trim() || !description.trim()) return
+    if (!name.trim() || !description.trim() || !tag.trim()) return
 
     setLoading(true)
     try {
       await axios.post('http://localhost:8000/items', {
         name: name.trim(),
-        description: description.trim()
+        description: description.trim(),
+        tag: tag.trim()
       })
       setName('')
       setDescription('')
+      setTag('')
       fetchItems() // Refresh the list
     } catch (error) {
       console.error('Error adding item:', error)
@@ -73,6 +77,15 @@ function App() {
             required
           />
         </div>
+        <div className="form-group">
+          <input
+            type="text"
+            placeholder="Item tag"
+            value={tag}
+            onChange={(e) => setTag(e.target.value)}
+            required
+          />
+        </div>
         <button type="submit" disabled={loading}>
           {loading ? 'Adding...' : 'Add Item'}
         </button>
@@ -89,6 +102,7 @@ function App() {
               <div key={item.id} className="item-card">
                 <h3>{item.name}</h3>
                 <p>{item.description}</p>
+                {item.tag && <span className="tag">{item.tag}</span>}
               </div>
             ))}
           </div>
