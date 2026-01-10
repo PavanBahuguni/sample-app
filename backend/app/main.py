@@ -178,7 +178,7 @@ async def create_item(item: schemas.ItemCreate, db: AsyncSession = Depends(datab
     logger.info(f"Creating new item: name='{item.name}', description='{item.description}'")
     try:
         logger.info("Creating Item model instance")
-        db_item = models.Item(name=item.name, description=item.description)
+        db_item = models.Item(name=item.name, description=item.description, tag=item.tag)
         logger.info("Adding item to session")
         db.add(db_item)
         logger.info("Committing transaction")
