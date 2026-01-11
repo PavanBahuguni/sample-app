@@ -10,6 +10,7 @@ class ProductBase(BaseModel):
     description: Optional[str] = None
     price: float = Field(gt=0, description="Price must be greater than 0")
     stock: int = Field(ge=0, description="Stock must be non-negative")
+    category: Optional[str] = None  # New category field
 
 
 class ProductCreate(ProductBase):

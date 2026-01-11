@@ -239,12 +239,13 @@ async def get_product(product_id: int, db: AsyncSession = Depends(database.get_d
 async def create_product(product: schemas.ProductCreate, db: AsyncSession = Depends(database.get_db)):
     """Create a new product."""
     try:
-        logger.info(f"📦 Creating product: '{product.name}' (${product.price:.2f}, stock: {product.stock})")
+        logger.info(f"📦 Creating product: '{product.name}' (${product.price:.2f}, stock: {product.stock}, category: {product.category})")
         db_product = models.Product(
             name=product.name,
             description=product.description,
             price=product.price,
-            stock=product.stock
+            stock=product.stock,
+            category=product.category
         )
         db.add(db_product)
         await db.commit()
