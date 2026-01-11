@@ -22,6 +22,7 @@ class Product(Base):
     description = Column(String)
     price = Column(Float, nullable=False)
     stock = Column(Integer, default=0)
+    category = Column(String, nullable=True, index=True)  # New category field
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     
     # Relationships

@@ -11,6 +11,7 @@ interface Product {
   description: string | null
   price: number
   stock: number
+  category: string | null
   created_at: string
 }
 
@@ -30,9 +31,15 @@ export default function ProductsPage() {
     name: '',
     description: '',
     price: '',
-    stock: ''
+    stock: '',
+    category: ''
   })
   const [loading, setLoading] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [categoryFilter, setCategoryFilter] = useState<string>('')
+  
+  // Available categories
+  const categories = ['Electronics', 'Clothing', 'Books', 'Home & Garden', 'Sports', 'Toys', 'Other']
 
   // Load cart from localStorage
   useEffect(() => {
@@ -88,9 +95,10 @@ export default function ProductsPage() {
         name: newProduct.name,
         description: newProduct.description || null,
         price: parseFloat(newProduct.price),
-        stock: parseInt(newProduct.stock)
+        stock: parseInt(newProduct.stock),
+        category: newProduct.category || null
       })
-      setNewProduct({ name: '', description: '', price: '', stock: '' })
+      setNewProduct({ name: '', description: '', price: '', stock: '', category: '' })
       setShowAddForm(false)
       fetchProducts()
       alert('Product added successfully!')
@@ -101,6 +109,23 @@ export default function ProductsPage() {
       setLoading(false)
     }
   }
+
+  // Filter products based on search query and category
+  const filteredProducts = products.filter(product => {
+    // Search filter
+    const matchesSearch = !searchQuery.trim() || (() => {
+      const query = searchQuery.toLowerCase()
+      return (
+        product.name.toLowerCase().includes(query) ||
+        (product.description && product.description.toLowerCase().includes(query))
+      )
+    })()
+    
+    // Category filter
+    const matchesCategory = !categoryFilter || product.category === categoryFilter
+    
+    return matchesSearch && matchesCategory
+  })
 
   return (
     <div className="products-page">
@@ -113,6 +138,34 @@ export default function ProductsPage() {
         >
           {showAddForm ? 'Cancel' : '+ Add Product'}
         </button>
+      </div>
+
+      {/* Search and Filter Bar */}
+      <div className="search-section">
+        <input
+          type="text"
+          placeholder="Search products by name or description..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="search-input"
+          data-testid="product-search-input"
+        />
+        <select
+          value={categoryFilter}
+          onChange={(e) => setCategoryFilter(e.target.value)}
+          className="category-filter"
+          data-testid="category-filter"
+        >
+          <option value="">All Categories</option>
+          {categories.map(cat => (
+            <option key={cat} value={cat}>{cat}</option>
+          ))}
+        </select>
+        {(searchQuery || categoryFilter) && (
+          <span className="search-results-count" data-testid="search-results-count">
+            {filteredProducts.length} product{filteredProducts.length !== 1 ? 's' : ''} found
+          </span>
+        )}
       </div>
 
       {showAddForm && (
@@ -170,6 +223,21 @@ export default function ProductsPage() {
               />
             </div>
           </div>
+          <div className="form-group">
+            <label htmlFor="category">Category</label>
+            <select
+              id="category"
+              name="category"
+              value={newProduct.category}
+              onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })}
+              data-testid="product-category-input"
+            >
+              <option value="">Select a category</option>
+              {categories.map(cat => (
+                <option key={cat} value={cat}>{cat}</option>
+              ))}
+            </select>
+          </div>
           <button type="submit" disabled={loading} className="submit-btn">
             {loading ? 'Creating...' : 'Create Product'}
           </button>
@@ -178,12 +246,19 @@ export default function ProductsPage() {
 
       {products.length === 0 ? (
         <p className="empty-state">No products available. Add some products to get started!</p>
+      ) : filteredProducts.length === 0 ? (
+        <p className="empty-state">No products match your search "{searchQuery}". Try a different search term.</p>
       ) : (
         <div className="products-grid">
-          {products.map((product) => (
+          {filteredProducts.map((product) => (
             <div key={product.id} className="product-card">
               <Link to={`/products/${product.id}`} className="product-link">
                 <h3>{product.name}</h3>
+                {product.category && (
+                  <span className="category-badge" data-testid={`category-badge-${product.id}`}>
+                    {product.category}
+                  </span>
+                )}
                 {product.description && <p className="description">{product.description}</p>}
               </Link>
               <div className="product-info">
