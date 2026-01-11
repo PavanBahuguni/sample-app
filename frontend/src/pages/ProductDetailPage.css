@@ -1,0 +1,153 @@
+.product-detail-page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.product-detail-card {
+  background: white;
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.product-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.product-header h1 {
+  color: #333;
+  margin: 0;
+}
+
+.stock-badge {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9em;
+  font-weight: 500;
+  background-color: #28a745;
+  color: white;
+}
+
+.stock-badge.out-of-stock {
+  background-color: #dc3545;
+}
+
+.product-description {
+  color: #666;
+  font-size: 1.1em;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.product-price-section {
+  margin-bottom: 30px;
+}
+
+.price-large {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: #007bff;
+}
+
+.product-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity-selector label {
+  font-weight: 500;
+  color: #333;
+}
+
+.quantity-selector input {
+  width: 80px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.quantity-selector input:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+.add-to-cart-btn-large {
+  flex: 1;
+  padding: 15px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.add-to-cart-btn-large:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.add-to-cart-btn-large:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.product-meta {
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+  color: #666;
+}
+
+.product-meta p {
+  margin-bottom: 5px;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+@media (prefers-color-scheme: dark) {
+  .product-detail-card {
+    background-color: #2d2d2d;
+  }
+
+  .product-header h1 {
+    color: #e0e0e0;
+  }
+
+  .price-large {
+    color: #61dafb;
+  }
+}

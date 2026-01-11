@@ -2,7 +2,7 @@ import os
 import sys
 from logging.config import fileConfig
 
-from sqlalchemy import engine_from_config
+from sqlalchemy import engine_from_config, text
 from sqlalchemy import pool
 
 from alembic import context
@@ -19,8 +19,9 @@ config = context.config
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
-if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
+# DISABLED: Let the app configure logging instead to avoid conflicts
+# if config.config_file_name is not None:
+#     fileConfig(config.config_file_name)
 
 # add your model's MetaData object here
 # for 'autogenerate' support
@@ -52,6 +53,7 @@ def run_migrations_offline() -> None:
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
+        version_table_schema="order_management"
     )
 
     with context.begin_transaction():
@@ -80,8 +82,26 @@ def run_migrations_online() -> None:
     )
 
     with connectable.connect() as connection:
+        # Create schema if it doesn't exist
+        connection.execute(text("CREATE SCHEMA IF NOT EXISTS order_management"))
+        connection.commit()
+        
+        # Create alembic_version table in order_management schema if it doesn't exist
+        connection.execute(text("""
+            CREATE TABLE IF NOT EXISTS order_management.alembic_version (
+                version_num VARCHAR(32) NOT NULL PRIMARY KEY
+            )
+        """))
+        connection.commit()
+        
+        # Set schema search path for migrations
+        connection.execute(text("SET search_path TO order_management, public"))
+        
+        # Configure context to use order_management schema for version table
         context.configure(
-            connection=connection, target_metadata=target_metadata
+            connection=connection, 
+            target_metadata=target_metadata,
+            version_table_schema="order_management"
         )
 
         with context.begin_transaction():

@@ -19,9 +19,18 @@ else:
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+asyncpg://postgres@localhost:5432/postgres")
 logger.info(f"Database URL: {DATABASE_URL.replace('://', '://***@') if '@' in DATABASE_URL else DATABASE_URL}")
 
+# Use order_management schema
+SCHEMA_NAME = "order_management"
+
 try:
-    engine = create_async_engine(DATABASE_URL, echo=True)
-    logger.info("Database engine created successfully")
+    # Set schema search path for the engine
+    # Set echo=False to reduce SQL log verbosity (we have application-level logging)
+    engine = create_async_engine(
+        DATABASE_URL,
+        echo=False,  # Disable SQLAlchemy SQL logging - we'll use app-level logs instead
+        connect_args={"server_settings": {"search_path": SCHEMA_NAME}}
+    )
+    logger.info(f"Database engine created successfully with schema: {SCHEMA_NAME}")
 except Exception as e:
     logger.error(f"Failed to create database engine: {e}")
     raise
